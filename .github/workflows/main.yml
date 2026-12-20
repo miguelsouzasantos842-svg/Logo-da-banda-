@@ -22,16 +22,16 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
+    - name: Configurar Gradle 8.7
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '8.7'
+
     - name: Compilar o APK
       run: |
         DIR=$(find . -maxdepth 3 -name "settings.gradle*" -printf '%h\n' | head -n 1)
         if [ -n "$DIR" ]; then cd "$DIR"; fi
-        if [ -f "./gradlew" ]; then
-          chmod +x ./gradlew
-          ./gradlew assembleDebug
-        else
-          gradle assembleDebug
-        fi
+        gradle assembleDebug
 
     - name: Salvar o APK gerado
       uses: actions/upload-artifact@v4
