@@ -1,0 +1,35 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Baixar código
+      uses: actions/checkout@v4
+
+    - name: Descompactar projeto
+      run: unzip -o projeto.zip
+
+    - name: Configurar Java 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+
+    - name: Dar permissão ao Gradle
+      run: chmod +x ./gradlew
+
+    - name: Compilar o APK
+      run: ./gradlew assembleDebug
+
+    - name: Salvar o APK gerado
+      uses: actions/upload-artifact@v4
+      with:
+        name: meu-aplicativo
+        path: app/build/outputs/apk/debug/*.apk
